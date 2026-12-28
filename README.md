@@ -6,6 +6,11 @@ This is a spinoff from Joseph Greiner's Tridex Configs.  https://github.com/jose
 Based on the original Tridex build files. https://github.com/FrankenVoron/Tridex
 
 
+Remember to go through the Config files and make any changes needed for your specific build.
+Comment out anything that does not fit your setup, uncomment what you need.
+Change stepper and fan pin locations and other items as required.
+
+
 Here is a summary of fixes and changes:
 
 

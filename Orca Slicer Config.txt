@@ -1,0 +1,15 @@
+Machine G-Code:
+
+M190 S{max(is_extruder_used[0] ? first_layer_bed_temperature[0] : 0, is_extruder_used[1] ? first_layer_bed_temperature[1] : 0)}
+{if(is_extruder_used[0])}M104 S150 T0{endif}
+{if(is_extruder_used[1])}M104 S150 T1{endif}
+
+print_start print_mode="{imex_mode}" t0_starting_temp={if(is_extruder_used[0])}{first_layer_temperature[0]}{else}0{endif} t1_starting_temp={if(is_extruder_used[1])}{first_layer_temperature[1]}{else}0{endif} t0_printing_temp={if(is_extruder_used[0])}{temperature[0]}{else}0{endif} t1_printing_temp={if(is_extruder_used[1])}{temperature[1]}{else}0{endif} ooze_prev={ooze_prevention} initial_tool={initial_extruder} chamber_temp={max(is_extruder_used[0] ? chamber_temperature[0] : 0, is_extruder_used[1] ? chamber_temperature[1] : 0)}
+
+SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]
+
+
+Layer Change G-Code:
+(Add this line to the existing code)
+
+SET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}
